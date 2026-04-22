@@ -251,7 +251,8 @@ program
   .description("start as a standalone MCP server (stdio transport)")
   .action(async () => {
     const { execFileSync } = await import("node:child_process");
-    const mcpBin = new URL("./browser-mcp.js", import.meta.url).pathname;
+    const { fileURLToPath } = await import("node:url");
+    const mcpBin = fileURLToPath(new URL("./browser-mcp.js", import.meta.url));
     execFileSync(process.execPath, [mcpBin], { stdio: "inherit" });
   });
 
